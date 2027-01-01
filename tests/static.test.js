@@ -72,3 +72,11 @@ test("#5 README describes the side panel and has no options-page or unsupported 
 test("sidepanel.js never fetches or opens network connections", () => {
   assert.doesNotMatch(read("sidepanel.js") + read("core.js") + read("background.js"), /\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|importScripts)\b/);
 });
+
+test("manifest version is a valid Chrome version string (P1 regression)", () => {
+  // Chrome accepts 1 to 4 dot-separated integers, each 0-65535, no suffix; a label belongs in version_name.
+  assert.match(manifest.version, /^\d+(\.\d+){0,3}$/);
+  for (const part of manifest.version.split(".")) assert.ok(Number(part) <= 65535, `${part} in range`);
+  assert.equal(manifest.version, "2.0.0");
+  assert.equal(manifest.version_name, "2.0.0-prototype");
+});
