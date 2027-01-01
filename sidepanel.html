@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speech Assist</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <main>
+    <h1>Speech Assist</h1>
+
+    <div class="field">
+      <label for="text">Text to read</label>
+      <textarea id="text" rows="8" maxlength="50000" aria-describedby="count shortcuts"></textarea>
+      <div class="row">
+        <span id="count">0 / 50,000 characters</span>
+        <button type="button" id="clear">Clear</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="voice">Voice (local voices only)</label>
+      <select id="voice"></select>
+      <div id="voice-problem" hidden>
+        <p id="voice-problem-text">No local voices found on this device yet.</p>
+        <button type="button" id="retry">Retry</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="rate">Speed</label>
+      <div class="row">
+        <input type="range" id="rate" min="0.5" max="3" step="0.1" value="1">
+        <output id="rate-out" for="rate">1.0x</output>
+      </div>
+    </div>
+    <div class="field">
+      <label for="pitch">Pitch</label>
+      <div class="row">
+        <input type="range" id="pitch" min="0" max="2" step="0.1" value="1">
+        <output id="pitch-out" for="pitch">1.0</output>
+      </div>
+    </div>
+    <div class="field">
+      <label for="volume">Volume</label>
+      <div class="row">
+        <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+        <output id="volume-out" for="volume">1.0</output>
+      </div>
+    </div>
+    <p class="note">Speed, pitch and volume may not apply to every voice.</p>
+
+    <div class="row buttons">
+      <button type="button" id="speak">Speak</button>
+      <button type="button" id="stop" disabled>Stop</button>
+    </div>
+
+    <p id="status" role="status" aria-live="polite">Ready</p>
+    <p id="shortcuts" class="note">Shortcuts: Ctrl+Enter (Cmd+Enter on Mac) speaks or pauses. Esc stops when the cursor is not in the text box.</p>
+  </main>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

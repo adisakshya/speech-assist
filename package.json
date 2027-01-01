@@ -1,0 +1,10 @@
+{
+  "name": "speech-assist",
+  "version": "2.0.0-prototype",
+  "private": true,
+  "type": "module",
+  "description": "Private Manifest V3 side-panel prototype. No runtime dependencies.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
